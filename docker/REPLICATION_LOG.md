@@ -91,7 +91,8 @@ solved 32/36 with validated plans; invalid/error 0
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/IROS/2023/repos/arc-l__TRLB
+git clone -b osrr-replication-iros2023 https://github.com/OpenSourceRoboticsRepos/arc-l__TRLB.git
+cd arc-l__TRLB
 docker build --progress=plain -t osrr/arc-l__trlb:demo-iros2023 .
 docker run --rm --name osrr_trlb_hete -v $PWD/out:/tmp/hete_results osrr/arc-l__trlb:demo-iros2023
 # dense setting / custom runs
