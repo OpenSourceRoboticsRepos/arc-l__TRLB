@@ -82,7 +82,8 @@ The 8 timeouts were D=0.5 n=50 ids 0-1 (BST, ST, OS), ids 2-3 and 4-5 (OS only),
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/ICRA/2022/repos/arc-l__TRLB
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/arc-l__TRLB.git
+cd arc-l__TRLB
 docker build --progress=plain -t osrr/arc-l__trlb:demo .
 docker run --rm --name osrr_trlb -v $PWD/out:/tmp/trlb_results osrr/arc-l__trlb:demo
 # subsets / options
