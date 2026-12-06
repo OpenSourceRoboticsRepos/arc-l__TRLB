@@ -10,9 +10,9 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/run_benchmark.py, docker/stubs/gurobipy.py
 base_image: python:3.6-slim-bullseye
-gpu_required: no
+gpu_required: "no"
 data: bundled (disk and stick arrangement JSONs in the repo)
-demo: headless benchmark on bundled instances (3 start/goal pairs per config): disk RBM-SP-{BST,ST,OS} for n=20-100 at D=0.3-0.5, disk RBM-SP-BST-PP for D=0.5 n=50/60, stick RBM-SP-BST for n=10-20 at D=0.2-0.4; every plan is checked by replay
+demo: "headless benchmark on bundled instances (3 start/goal pairs per config): disk RBM-SP-{BST,ST,OS} for n=20-100 at D=0.3-0.5, disk RBM-SP-BST-PP for D=0.5 n=50/60, stick RBM-SP-BST for n=10-20 at D=0.2-0.4; every plan is checked by replay"
 run_command: docker build --progress=plain -t osrr/arc-l__trlb:demo . && docker run --rm --name osrr_trlb osrr/arc-l__trlb:demo
 result: success
 result_detail: disk 46/54 solved within 30 s (all 8 timeouts at D=0.5 n=50 or D=0.4 n=100), actions 1.02-1.18 x n at D<=0.4 in <0.6 s; disk PP 6/6 at D=0.5 n=50/60 in ~0.02 s (~1.9 x n actions); stick 15/15 (1.13-1.78 x n actions, <=4 s); all returned plans valid in the final run; PASS
@@ -20,7 +20,7 @@ fixes: gurobipy (licensed, imported at module level) replaced by a stub, the sam
 image_size: 251 MB
 build_minutes: 1
 work_minutes: 55
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
