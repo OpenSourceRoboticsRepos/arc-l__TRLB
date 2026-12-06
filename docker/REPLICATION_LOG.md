@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/run_hete_benchmark.py
 base_image: python:3.8-slim-bullseye
-gpu_required: no
+gpu_required: "no"
 data: bundled (heteTORO instances JSONs, RAND = random_general, SQ = Klotski_blocks_2large; fetched with the branch tarball)
 demo: headless benchmark of TBM/ETBM/RBM/ERBM/MCTS/EMCTS on 3 bundled RAND and SQ instances (n=20, rho=0.3, PP objective) plus RBM/ERBM/MCTS/EMCTS with the TI objective (RAND rho=0.3 n=20); every plan is replayed and checked for collisions; extra dense run at rho=0.4
 run_command: docker build --progress=plain -t osrr/arc-l__trlb:demo-iros2023 . && docker run --rm --name osrr_trlb_hete osrr/arc-l__trlb:demo-iros2023
 result: success
-result_detail: rho=0.3 n=20: PP 33/36 solved (RAND 18/18, 1.13-1.23 x n actions, 0.7-4 s; SQ 15/18), TI 12/12 (ERBM impedance 172 vs RBM 187, EMCTS 187 vs MCTS 205); rho=0.4 n=20 (180 s limit): RAND 18/18 (1.5-1.8 x n, 17-72 s), SQ 14/18 (TBM 1/3 vs ETBM 3/3); 0 invalid plans; PASS
+result_detail: "rho=0.3 n=20: PP 33/36 solved (RAND 18/18, 1.13-1.23 x n actions, 0.7-4 s; SQ 15/18), TI 12/12 (ERBM impedance 172 vs RBM 187, EMCTS 187 vs MCTS 205); rho=0.4 n=20 (180 s limit): RAND 18/18 (1.5-1.8 x n, 17-72 s), SQ 14/18 (TBM 1/3 vs ETBM 3/3); 0 invalid plans; PASS"
 fixes: heteTORO branch fetched as a GitHub tarball at 268fb50 inside the Dockerfile (clone left on main); setup.py skipped (pip._internal), requirements pinned for Python 3.8 + undeclared deps pandas, opencv-python-headless, wrapt_timeout_decorator; pybullet/animation code not imported; new headless benchmark/validator (upstream scripts are hard-coded loops with 600 s timeouts and matplotlib/pybullet animations); per-instance timeout via killed forked child; image tagged demo-iros2023 to avoid clobbering the ICRA 2022 image of the same repo
 image_size: 519 MB
 build_minutes: 2
 work_minutes: 65
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
